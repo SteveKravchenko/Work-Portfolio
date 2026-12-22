@@ -11,6 +11,7 @@ All text lives in `js/content.js`. Empty a list to hide that section.
 | To do this | Change this in `js/content.js` |
 | --- | --- |
 | Show the Upwork button | `person.upwork`: paste the profile link |
+| Change or hide the tour button at the top | `person.tour`: the video, its poster and length. Delete it to hide the button |
 | Move a project to another field | the project's `type`: `fullstack`, `data`, `ai` or `ecommerce`. A field's filter button appears once it has a project |
 | Change the words after the field, such as Healthcare | the project's `labels` |
 | Add an Upwork review | the project's `feedback`: rating, client name and title, date, and their exact words. The card then shows an "Upwork project" label, and the review appears when the project is opened and in Testimonials |

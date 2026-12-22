@@ -28,7 +28,9 @@ window.CONTENT = {
     ],
     github: "https://github.com/SteveKravchenko",
     upwork: "",                      // Paste the Upwork profile link here to show the button.
-    resume: ""                       // e.g. "resume.pdf". Use one without contact details.
+    resume: "",                      // e.g. "resume.pdf". Use one without contact details.
+    // The tour button beside "View programs": short clips from the project videos. Delete it to hide the button.
+    tour: { video: "videos/tour.mp4", poster: "images/tour-poster.webp", length: "1:15" }
   },
 
   stats: [

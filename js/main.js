@@ -110,6 +110,7 @@
           <p class="hero__intro reveal" ${delay(3)}>${esc(P.intro)}</p>
           <div class="hero__btns reveal" ${delay(4)}>
             ${C.projects?.items?.length ? '<a class="btn" href="#projects">View programs</a>' : ''}
+            ${P.tour?.video ? `<button class="btn" type="button" data-tour aria-haspopup="dialog">${icon('play')}Watch the tour${P.tour.length ? ` · ${esc(P.tour.length)}` : ''}</button>` : ''}
             ${github}
           </div>
           ${C.stats?.length ? `<div class="stats reveal" ${delay(5)}>${C.stats.map((s) => `<div class="panel"><b data-count="${esc(s.value)}">${esc(s.value)}</b><span class="mono">${esc(s.label)}</span></div>`).join('')}</div>` : ''}
@@ -457,6 +458,22 @@
       </div>`;
     showBrief();
   };
+  // The tour: short clips from every project video, with captions drawn in.
+  const openTour = () => {
+    const t = P.tour;
+    shots = [];
+    brief.innerHTML = `
+      <button class="sq brief__close" type="button" data-close aria-label="Close">${icon('x')}</button>
+      <div class="brief__pic brief__pic--video"><video class="brief__video" src="${esc(t.video)}" poster="${esc(t.poster)}" controls playsinline muted autoplay preload="metadata" aria-label="Video tour of the projects"></video></div>
+      <div class="brief__body">
+        <p class="mono accent" style="margin:0;font-size:10px">Portfolio tour</p>
+        <h2 id="brief-title">Ten projects in about a minute</h2>
+        <p>Each clip comes from the project's full demo. Open any project card for the whole walkthrough.</p>
+        <div class="brief__links"><a class="btn btn--solid" href="#projects" data-close>See the projects ${icon('arrow-right')}</a></div>
+      </div>`;
+    showBrief();
+  };
+  $$('[data-tour]').forEach((b) => b.addEventListener('click', openTour));
   $$('[data-original]').forEach((b) => b.addEventListener('click', () => openOriginal(+b.dataset.original)));
   $$('[data-open]').forEach((b) => b.addEventListener('click', () => openBrief(+b.dataset.open)));
   brief.addEventListener('close', () => { document.documentElement.style.overflow = ''; $('video', brief)?.pause(); });
