@@ -200,7 +200,7 @@ window.CONTENT = {
             "Every milestone began with a clear written list of what would be delivered and which decisions were mine to make, so I always knew what to expect. He answered every question fully and gave his honest opinion and a recommendation when I needed help deciding, instead of leaving me to guess. He explained technical points in plain English, which mattered a great deal because I am not a technical person.",
             "I would gladly hire Steve again and recommend him without hesitation."
           ] } },
-      { type: "fullstack", labels: ["Health & Wellness"], wide: true, name: "NeuroTransform Pro: Wellness Mobile App", role: "Mobile App Developer", cover: "",
+      { type: ["fullstack", "mobile"], labels: ["Health & Wellness"], wide: true, name: "NeuroTransform Pro: Wellness Mobile App", role: "Mobile App Developer", cover: "",
         video: "videos/neurotransform.mp4", poster: "images/neuro-poster.webp", length: "1:17",
         text: "A wellness app that puts 17 tools in one place, from guided meditation and CBT worksheets to a weekly planner. On phones its text was cut off, so I went into the code, rebuilt the layout for mobile and took it live within a week.",
         details: ["Rebuilt the entire layout for phones in React and TypeScript", "Added a working mobile menu that reaches all 17 tools", "Delivered a live web app the client could test on their own phone"],
