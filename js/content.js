@@ -123,19 +123,18 @@ window.CONTENT = {
 
   projects: {
     title: "Featured Programs",
-    subtitle: "Grouped by field: full-stack and mobile products, data engineering, AI and automation, and ecommerce.",
+    subtitle: "Grouped by field: full-stack and mobile products, data engineering, and AI and automation.",
     // The fields. Filter buttons and the line above each project's name come from this list.
     // A field with no projects stays hidden, unless it has show: true. Then its button shows the "empty" line.
     categories: {
       fullstack: { label: "Full Stack",       icon: "layers" },
       mobile:    { label: "Mobile",           icon: "smartphone" },
       data:      { label: "Data Engineering", icon: "database" },
-      ai:        { label: "AI & Automation",  icon: "brain" },
-      ecommerce: { label: "Ecommerce",        icon: "shopping-cart", show: true, empty: "A WordPress store project is coming here soon." }
+      ai:        { label: "AI & Automation",  icon: "brain" }
     },
     internalNote: "This is an internal company system, so there is no public version.",
     /* Each project:
-       type    the field: "fullstack", "mobile", "data", "ai" or "ecommerce".
+       type    the field: "fullstack", "mobile", "data" or "ai".
                For more than one field, a list: ["fullstack", "mobile"]. The card then shows in both filters.
        labels  short words shown after the field, such as the industry: ["Healthcare", "Microsoft"]
        internal  true = a private company system. The pop-up then says why there is no public version.
