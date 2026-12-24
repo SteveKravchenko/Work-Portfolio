@@ -483,6 +483,21 @@
   // A video watched to the end, and links out to code or live apps.
   brief.addEventListener('ended', (e) => { if (e.target.tagName === 'VIDEO') track(`Watched to the end: ${$('#brief-title', brief)?.textContent || 'video'}`); }, true);
   document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href^="http"]'); if (a) track(`Link: ${a.href}`); });
+  // Each section is counted once per visit, once scrolling has stopped for a second with it between a fifth and half of the way down the screen.
+  // So a jump from the menu counts only where it lands. At the very end of the page, the sections still on screen count too.
+  const unseen = new Set(ids.filter((id) => id !== 'home'));
+  let still;
+  const look = () => {
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    unseen.forEach((id) => {
+      const r = document.getElementById(id)?.getBoundingClientRect();
+      if (r && r.top < (end ? innerHeight : innerHeight / 2) && r.bottom > innerHeight / 5) { unseen.delete(id); track(`Viewed: ${navNames[id]}`); }
+    });
+    if (!unseen.size) removeEventListener('scroll', wait);
+  };
+  const wait = () => { clearTimeout(still); still = setTimeout(look, 1000); };
+  addEventListener('scroll', wait, { passive: true });
+  wait();
   brief.addEventListener('close', () => { document.documentElement.style.overflow = ''; $('video', brief)?.pause(); });
   brief.addEventListener('click', (e) => {
     if (e.target === brief || e.target.closest('[data-close]')) return brief.close();
