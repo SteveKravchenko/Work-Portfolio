@@ -301,7 +301,7 @@
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">${icon('menu')}</button></div></div>`;
 
   $('#footer').innerHTML = `<div class="footer__in">
-    <div><p class="footer__name">${esc(P.name)}</p><p class="mono dim">© ${new Date().getFullYear()}</p></div>
+    <div><p class="footer__name">${esc(P.name)}</p><p class="mono dim">© ${new Date().getFullYear()}</p>${P.privacy ? `<p class="mono dim footer__privacy">${esc(P.privacy)}</p>` : ''}</div>
     <div class="footer__right">${github}</div></div>`;
 
   /* ---------- menu ---------- */
@@ -409,8 +409,11 @@
     $('[data-close]', brief).focus();
     brief.scrollTop = 0;
   };
+  // Anonymous counts of what visitors open (GoatCounter events). Nothing happens if the counter did not load.
+  const track = (path) => { try { window.goatcounter?.count?.({ path, title: path, event: true }); } catch {} };
   const openBrief = (i) => {
     const p = media(C.projects.items[i]);
+    track(`Opened: ${p.name}`);
     const kind = fields(p).map((f) => f.label).join(' + ');
     // Phone screens share a slide, as many as fit side by side. Every other image gets its own.
     const fit = innerWidth < 700 ? 2 : 3;
@@ -461,6 +464,7 @@
   // The tour: short clips from every project video, with captions drawn in.
   const openTour = () => {
     const t = P.tour;
+    track('Opened: tour');
     shots = [];
     brief.innerHTML = `
       <button class="sq brief__close" type="button" data-close aria-label="Close">${icon('x')}</button>
@@ -476,6 +480,9 @@
   $$('[data-tour]').forEach((b) => b.addEventListener('click', openTour));
   $$('[data-original]').forEach((b) => b.addEventListener('click', () => openOriginal(+b.dataset.original)));
   $$('[data-open]').forEach((b) => b.addEventListener('click', () => openBrief(+b.dataset.open)));
+  // A video watched to the end, and links out to code or live apps.
+  brief.addEventListener('ended', (e) => { if (e.target.tagName === 'VIDEO') track(`Watched to the end: ${$('#brief-title', brief)?.textContent || 'video'}`); }, true);
+  document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href^="http"]'); if (a) track(`Link: ${a.href}`); });
   brief.addEventListener('close', () => { document.documentElement.style.overflow = ''; $('video', brief)?.pause(); });
   brief.addEventListener('click', (e) => {
     if (e.target === brief || e.target.closest('[data-close]')) return brief.close();

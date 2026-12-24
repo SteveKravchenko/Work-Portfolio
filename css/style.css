@@ -460,6 +460,7 @@ a.tile:hover { color: var(--accent); border-color: var(--accent-line); backgroun
 .footer__in { max-width: 1152px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
 .footer__name { margin: 6px 0 4px; font-weight: 600; }
 .footer .mono { font-size: 9px; }
+.footer__privacy { margin: 4px 0 0; }
 .footer__right { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
 .dim { color: var(--dim); }
 
