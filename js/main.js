@@ -409,8 +409,14 @@
     $('[data-close]', brief).focus();
     brief.scrollTop = 0;
   };
-  // Anonymous counts of what visitors open (GoatCounter events). Nothing happens if the counter did not load.
-  const track = (path) => { try { window.goatcounter?.count?.({ path, title: path, event: true }); } catch {} };
+  // Anonymous counts of what visitors open (GoatCounter events), sent to their own site so they stay out of the visit totals.
+  // Nothing happens if the counter did not load.
+  const track = (path) => {
+    const g = window.goatcounter;
+    if (!g?.count || !g.events) return;
+    const visits = g.endpoint;
+    try { g.endpoint = g.events; g.count({ path, title: path, event: true }); } catch {} finally { g.endpoint = visits; }
+  };
   const openBrief = (i) => {
     const p = media(C.projects.items[i]);
     track(`Opened: ${p.name}`);

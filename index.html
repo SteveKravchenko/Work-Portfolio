@@ -42,7 +42,9 @@
   <script src="js/content.js"></script>
   <script src="js/logo.js"></script>
   <script src="js/main.js"></script>
-  <!-- Anonymous visit counts, no cookies: stevekravchenko.goatcounter.com -->
-  <script data-goatcounter="https://stevekravchenko.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <!-- Anonymous counts, no cookies. Visits go to stevekravchenko.goatcounter.com;
+       what visitors open and view goes to stevekravchenko-events.goatcounter.com, so it never adds to the visit totals. -->
+  <script>window.goatcounter = { endpoint: 'https://stevekravchenko.goatcounter.com/count', events: 'https://stevekravchenko-events.goatcounter.com/count' };</script>
+  <script async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
