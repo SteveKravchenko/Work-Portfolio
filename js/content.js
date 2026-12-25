@@ -30,7 +30,7 @@ window.CONTENT = {
     upwork: "",                      // Paste the Upwork profile link here to show the button.
     resume: "",                      // e.g. "resume.pdf". Use one without contact details.
     // The tour button beside "View programs": short clips from the project videos. Delete it to hide the button.
-    tour: { video: "videos/tour.mp4", poster: "images/tour-poster.webp", length: "1:22" },
+    tour: { video: "videos/tour.mp4", poster: "images/tour-poster.webp", length: "1:28" },
     // Shown at the bottom of the page. Visits are counted with GoatCounter (index.html), which sets no cookies.
     privacy: "Visits are counted anonymously, with no cookies and no personal data."
   },
@@ -125,18 +125,19 @@ window.CONTENT = {
 
   projects: {
     title: "Featured Programs",
-    subtitle: "Grouped by field: full-stack and mobile products, data engineering, and AI and automation.",
+    subtitle: "Grouped by field: full-stack and mobile products, data engineering, AI and automation, and WooCommerce.",
     // The fields. Filter buttons and the line above each project's name come from this list.
     // A field with no projects stays hidden, unless it has show: true. Then its button shows the "empty" line.
     categories: {
       fullstack: { label: "Full Stack",       icon: "layers" },
       mobile:    { label: "Mobile",           icon: "smartphone" },
       data:      { label: "Data Engineering", icon: "database" },
-      ai:        { label: "AI & Automation",  icon: "brain" }
+      ai:        { label: "AI & Automation",  icon: "brain" },
+      woocommerce: { label: "WooCommerce",    icon: "shopping-cart" }
     },
     internalNote: "This is an internal company system, so there is no public version.",
     /* Each project:
-       type    the field: "fullstack", "mobile", "data" or "ai".
+       type    the field: "fullstack", "mobile", "data", "ai" or "woocommerce".
                For more than one field, a list: ["fullstack", "mobile"]. The card then shows in both filters.
        labels  short words shown after the field, such as the industry: ["Healthcare", "Microsoft"]
        internal  true = a private company system. The pop-up then says why there is no public version.
@@ -181,6 +182,19 @@ window.CONTENT = {
         text: "Software for small fire-protection companies. Technicians scan the QR tag on each extinguisher and record the inspection on their phone, even in a basement without signal. The building gets its report by itself, and anything that failed becomes a quote the customer approves online. The video follows one visit with a fictional company on my machine, from the scan to the approved work.",
         details: ["The technician app keeps the route and the units on the phone in an encrypted SQLite database; work done without signal is sent later, exactly once and in order", "Scan a tag, tap All passed and scan the next one; mark only what fails, with photos, and add, swap or move units on site", "The technician and the customer sign on the phone; after sync, a PDF report with the license number is emailed to the building", "The office keeps customers, sites and equipment, imports them from CSV, prints QR label sheets, plans visits and sees what is overdue", "Quotes come from the company's price list; the customer approves them line by line from an email link, without a password", "Each company's data is kept apart by PostgreSQL row-level security; finished inspections are never changed, only corrected beside the original", "Playwright tests drive the phone, office and portal together, and a load test syncs 500 phones at once"],
         tools: ["TypeScript", "React Native", "Expo", "SQLite", "NestJS", "PostgreSQL", "Redis", "Next.js", "Playwright"], live: "", demo: "", code: "https://github.com/SteveKravchenko/fire-inspection-platform" },
+      { type: "woocommerce", labels: ["Wholesale"], wide: true, name: "TradeTerms: B2B Net Terms & Invoicing for WooCommerce", role: "WordPress & WooCommerce Developer", cover: "",
+        video: "videos/tradeterms.mp4", poster: "images/tradeterms-poster.webp", length: "2:37",
+        text: "A WordPress plugin that lets wholesale WooCommerce stores sell on credit. Approved business buyers order now and pay in 15, 30 or 60 days. The store sees every open invoice, holds orders that go over a credit limit and records what comes in. The video follows a fictional building-supply store on my machine, from approving a trade account to recording a check.",
+        details: [
+          "Trade account applications: staff approve a buyer with terms and a credit limit, ask for more information or reject, and the buyer gets an email",
+          "Pay by invoice in both the WooCommerce Checkout block and the classic checkout, with the due date shown before ordering and the PO number on the invoice",
+          "Invoice numbers that never repeat, even when two are issued at the same moment, and PDF invoices sent with the order email",
+          "Credit limits checked on the server: orders over the limit or with a long-overdue invoice wait for a manager, who must leave a note to release or reject them",
+          "Payments split across invoices oldest first, part payments, credit notes for refunds and returned payments that reopen an invoice, all in an append-only ledger kept in cents",
+          "A receivables dashboard with aging, days sales outstanding and largest debtors, plus follow-ups, reminders, statements and CSV exports; buyers see their balance and can pay invoices online",
+          "PHPUnit unit and integration tests, including races between two real processes, and Playwright and axe tests, run in CI on four combinations of PHP, WordPress and WooCommerce"
+        ],
+        tools: ["WordPress", "WooCommerce", "PHP", "React", "TypeScript", "MySQL", "Playwright"], live: "", demo: "", code: "https://github.com/SteveKravchenko/b2b-net-terms-invoicing" },
       { type: ["ai", "fullstack"], labels: ["Healthcare"], name: "CredVoice: Voice AI Agent for Provider Credentialing", role: "AI Engineer & Full-Stack Developer", cover: "",
         video: "videos/credvoice.mp4", poster: "images/credvoice-poster.webp", length: "1:40",
         text: "AI agents keep clinicians' credentials current for medical billing companies and multi-site practices, and a voice agent phones insurance companies to check on enrollment applications. Anything adverse waits for a person to approve. The video shows a demo practice and a simulated payer phone line.",

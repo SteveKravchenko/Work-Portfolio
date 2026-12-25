@@ -477,7 +477,7 @@
       <div class="brief__pic brief__pic--video"><video class="brief__video" src="${esc(t.video)}" poster="${esc(t.poster)}" controls playsinline muted autoplay preload="metadata" aria-label="Video tour of the projects"></video></div>
       <div class="brief__body">
         <p class="mono accent" style="margin:0;font-size:10px">Portfolio tour</p>
-        <h2 id="brief-title">Eleven projects in under 90 seconds</h2>
+        <h2 id="brief-title">Twelve projects in under 90 seconds</h2>
         <p>Each clip comes from the project's full demo. Open any project card for the whole walkthrough.</p>
         <div class="brief__links"><a class="btn btn--solid" href="#projects" data-close>See the projects ${icon('arrow-right')}</a></div>
       </div>`;
