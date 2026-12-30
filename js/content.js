@@ -19,7 +19,7 @@ window.CONTENT = {
 
   person: {
     name: "Steve Kravchenko",
-    role: "Principal AI, Full-Stack & Data Engineer",
+    role: "Senior AI, Full-Stack & Data Engineer",
     intro: "I've been writing production code for 30 years across healthcare, insurance and industrial systems. I build data platforms, the applications that run on them, and AI features that hold up under real load.",
     photo: "",                       // e.g. "images/steve.jpg": a portrait beside the introduction. Empty = the satellite.
     // Upwork achievements, shown under the title and in the contact section
