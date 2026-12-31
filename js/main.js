@@ -85,8 +85,10 @@
   ];
   const screens = (p) => (p.images?.length || 0) + (p.phones?.length || 0);
   const linkKinds = [['live', 'Live app', 'external-link'], ['demo', 'Demo', 'play'], ['code', 'Code', 'github']];
-  const projectLinks = (p, cls) => linkKinds.filter(([k]) => p[k]).map(([k, label, ic], i) =>
-    `<a class="${cls(i)}" href="${esc(p[k])}" ${ext} aria-label="${label}: ${esc(p.name)} (opens in a new tab)">${icon(ic)}${label}</a>`).join('');
+  // A private repo (private: true) keeps its URL for later but shows a note instead of a link that would 404.
+  const projectLinks = (p, cls) => linkKinds.filter(([k]) => p[k] && !(k === 'code' && p.private)).map(([k, label, ic], i) =>
+    `<a class="${cls(i)}" href="${esc(p[k])}" ${ext} aria-label="${label}: ${esc(p.name)} (opens in a new tab)">${icon(ic)}${label}</a>`).join('')
+    + (p.code && p.private ? `<span class="repo-note">${icon('lock')}Private repo · code walkthrough on request</span>` : '');
   const categories = C.projects?.categories || {};
   // A project can sit in more than one field: type: ["fullstack", "mobile"].
   const types = (p) => [].concat(p.type || []).filter((k) => categories[k]);
